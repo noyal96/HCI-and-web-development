@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Events &amp; Calendar — Serenova The Wellbeing Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+/* ============================================================
+   SERENOVA — THE WELLBEING HUB
+   events.html | Events & Calendar page styles
+   Inherits the shared design system (CSS variables, nav, footer,
+   buttons, typography) and adds event-specific components.
+   ============================================================ */
+
+/* ── RESET & CSS VARIABLES (design tokens) ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Colour palette */
+  --cream:  #F7F4EF;   /* light background sections */
+  --warm:   #FDFCFA;   /* page background */
+  --sage:   #8A9E8B;   /* secondary green */
+  --dsage:  #4A6B4C;   /* primary dark green (brand) */
+  --clay:   #C4856A;   /* accent / label colour */
+  --char:   #2A2A2A;   /* near-black for body text */
+  --mid:    #6B6B6B;   /* mid-grey for secondary text */
+  --border: #E5E0D8;   /* border / divider colour */
+  /* Font families */
+  --fd: 'Cormorant Garamond', serif;   /* display / headings */
+  --fb: 'DM Sans', sans-serif;         /* body text */
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--fb);
+  background: var(--warm);
+  color: var(--char);
+  overflow-x: hidden;
+}
+
+/* ── PAGE FADE-IN ANIMATION ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+body { animation: fadeIn .45s ease; }
+
+/* ══════════════════════════════
+   NAVIGATION BAR
+   Fixed at top; blurs content beneath.
+   ══════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 60px;
+  background: rgba(253,252,250,.93);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── Logo ── */
+.logo {
+  font-family: var(--fd);
+  font-size: 1.55rem;
+  font-weight: 300;
+  letter-spacing: .04em;
+  color: var(--char);
+  cursor: pointer;
+  text-decoration: none;
+}
+.logo span { color: var(--dsage); font-style: italic; }
+
+/* ── Desktop nav links ── */
+.nav-links { display: flex; gap: 36px; list-style: none; }
+
+.nav-links button, .nav-links a {
+  background: none;
+  border: none;
+  font-family: var(--fb);
+  font-size: .8rem;
+  font-weight: 400;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--mid);
+  cursor: pointer;
+  position: relative;
+  padding: 4px 0;
+  transition: color .25s;
+}
+/* Animated underline on hover / active */
+.nav-links button::after, .nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0; right: 0;
+  height: 1px;
+  background: var(--dsage);
+  transform: scaleX(0);
+  transition: transform .3s;
+}
+.nav-links button:hover, .nav-links a:hover { color: var(--char); }
+.nav-links button:hover::after, .nav-links a:hover::after,
+.nav-links button.active::after, .nav-links a.active::after { transform: scaleX(1); }
+.nav-links button.active, .nav-links a.active { color: var(--char); }
+
+/* ── "Book Now" CTA button in nav ── */
+.nav-cta {
+  background: var(--dsage) !important;
+  color: #fff !important;
+  padding: 10px 22px !important;
+  border-radius: 2px;
+}
+.nav-cta::after { display: none !important; }
+.nav-cta:hover  { background: var(--char) !important; }
+
+/* ── HAMBURGER ICON (mobile) ── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 24px; height: 1.5px;
+  background: var(--char);
+  transition: all .3s;
+}
+/* Animate hamburger → X when open */
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(4.5px, 4.5px); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(4.5px, -4.5px); }
+
+/* ── MOBILE NAV DROPDOWN ── */
+.mob-nav {
+  display: none;
+  position: fixed;
+  top: 65px; left: 0; right: 0;
+  background: var(--warm);
+  z-index: 199;
+  flex-direction: column;
+  padding: 28px 24px;
+  border-bottom: 1px solid var(--border);
+  gap: 22px;
+}
+.mob-nav.open { display: flex; }
+.mob-nav button, .mob-nav a {
+  background: none;
+  border: none;
+  font-family: var(--fb);
+  font-size: .95rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--char);
+  cursor: pointer;
+  text-align: left;
+}
+
+/* ══════════════════════════════
+   SHARED BUTTON STYLES
+   .btn-p = primary (filled green)
+   .btn-g = ghost (outlined)
+   ══════════════════════════════ */
+.btn {
+  display: inline-block;
+  font-family: var(--fb);
+  font-size: .82rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all .3s;
+  border-radius: 2px;
+  padding: 15px 34px;
+}
+.btn-p { background: var(--dsage); color: #fff; border: none; }
+.btn-p:hover { background: var(--char); transform: translateY(-2px); }
+.btn-g { background: transparent; color: var(--char); border: 1px solid var(--border); }
+.btn-g:hover { border-color: var(--char); transform: translateY(-2px); }
+
+/* ── SECTION LABEL (small uppercase with decorative line) ── */
+.lbl {
+  font-size: .72rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lbl::before {
+  content: '';
+  display: block;
+  width: 28px; height: 1px;
+  background: var(--clay);
+}
+
+/* ── SECTION TITLE ── */
+.stitle {
+  font-family: var(--fd);
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--char);
+}
+
+/* ══════════════════════════════
+   EVENTS PAGE HERO
+   Dark background with decorative rings — matches Services page style.
+   ══════════════════════════════ */
+.evhero {
+  min-height: 50vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 120px 80px 80px;
+  background: var(--char);   /* dark charcoal background */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative concentric ring shapes (purely visual) */
+.rings { position: absolute; inset: 0; }
+.ring  { position: absolute; border-radius: 50%; border: 1px solid rgba(255,255,255,.1); }
+.r1 { width: 580px; height: 580px; top: -180px; right: -80px; }
+.r2 { width: 380px; height: 380px; top: -90px;  right: 60px; }
+.r3 { width: 190px; height: 190px; top: 30px;   right: 230px; }
+
+/* Text colour overrides inside dark hero */
+.evhero .stitle { color: #fff; }
+.evhero .lbl { color: var(--sage); }
+.evhero .lbl::before { background: var(--sage); }
+.evhero-sub {
+  color: rgba(255,255,255,.6);
+  font-size: 1rem;
+  max-width: 520px;
+  line-height: 1.8;
+  margin-top: 18px;
+}
+
+/* Generic section padding */
+section { padding: 90px 80px; }
+
+/* ══════════════════════════════
+   CALENDAR / MONTH VIEW
+   CSS grid-based calendar showing upcoming month.
+   ══════════════════════════════ */
+.cal-wrap { padding: 80px; background: var(--cream); }
+
+/* Header row showing day names (Mon–Sun) */
+.cal-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: .72rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--mid);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+  margin-bottom: 2px;
+}
+
+/* Grid of day cells */
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+/* Individual day cell */
+.cal-day {
+  background: var(--warm);
+  border: 1px solid var(--border);
+  padding: 12px 14px;
+  min-height: 90px;
+  position: relative;
+  transition: background .2s;
+}
+.cal-day:hover { background: #f0ede7; }
+
+/* Day number in top-right of each cell */
+.day-num {
+  font-family: var(--fd);
+  font-size: 1.2rem;
+  font-weight: 300;
+  color: var(--mid);
+  display: block;
+  text-align: right;
+  margin-bottom: 6px;
+}
+
+/* Today's date highlighted in brand green */
+.cal-day.today { background: var(--dsage); }
+.cal-day.today .day-num { color: rgba(255,255,255,.9); }
+
+/* Greyed-out cells for days outside the current month */
+.cal-day.other-month { background: #f8f6f2; }
+.cal-day.other-month .day-num { color: #ccc; }
+
+/* Small event dot/pill inside calendar cell */
+.cal-event {
+  display: block;
+  font-size: .68rem;
+  letter-spacing: .04em;
+  color: #fff;
+  background: var(--sage);
+  padding: 3px 7px;
+  border-radius: 2px;
+  margin-top: 3px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: background .2s;
+}
+.cal-event:hover { background: var(--dsage); }
+/* Clay-coloured variant for workshops */
+.cal-event.clay { background: var(--clay); }
+.cal-event.clay:hover { background: #a86850; }
+
+/* ══════════════════════════════
+   EVENT LISTING CARDS
+   Upcoming events displayed as card rows with date badge.
+   ══════════════════════════════ */
+.events-section { padding: 80px; }
+
+/* Container for all event cards */
+.ev-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 52px;
+}
+
+/* Single event card — horizontal layout */
+.ev-card {
+  display: grid;
+  grid-template-columns: 110px 1fr auto;
+  align-items: center;
+  gap: 36px;
+  background: var(--warm);
+  border: 1px solid var(--border);
+  padding: 36px 44px;
+  transition: background .3s, transform .3s;
+}
+.ev-card:hover {
+  background: var(--cream);
+  transform: translateX(4px);  /* subtle slide right on hover */
+}
+
+/* Date badge (left column) */
+.ev-date {
+  text-align: center;
+  flex-shrink: 0;
+}
+.ev-date .month {
+  font-size: .68rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--clay);
+  display: block;
+  margin-bottom: 4px;
+}
+.ev-date .day {
+  font-family: var(--fd);
+  font-size: 2.6rem;
+  font-weight: 300;
+  color: var(--char);
+  line-height: 1;
+  display: block;
+}
+
+/* Event info (middle column) */
+.ev-info h3 {
+  font-family: var(--fd);
+  font-size: 1.35rem;
+  font-weight: 300;
+  margin-bottom: 6px;
+}
+.ev-info p {
+  font-size: .87rem;
+  color: var(--mid);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+/* Small tag pills on each event */
+.ev-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.ev-tag {
+  font-size: .68rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 2px;
+  border: 1px solid var(--border);
+  color: var(--mid);
+  background: var(--cream);
+}
+/* Green filled tag for "Free" events */
+.ev-tag.free { background: var(--dsage); color: #fff; border-color: var(--dsage); }
+
+/* "Book" button (right column) */
+.ev-action { flex-shrink: 0; }
+
+/* ══════════════════════════════
+   COMMUNITY NEWS / SUCCESS STORIES
+   Card grid showing news items and client stories.
+   ══════════════════════════════ */
+.news-section {
+  background: var(--cream);
+  padding: 90px 80px;
+}
+
+/* 3-column responsive grid */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 52px;
+}
+
+/* Individual news card */
+.news-card {
+  background: var(--warm);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: transform .35s, box-shadow .35s;
+}
+.news-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 60px rgba(0,0,0,.06);
+}
+
+/* Coloured header band at top of each news card */
+.news-img {
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--fd);
+  font-size: 3.5rem;
+  font-weight: 300;
+  position: relative;
+}
+/* Three different colour schemes for visual variety */
+.ni1 { background: linear-gradient(135deg,#d4e6d4,#a8c9a9); color: var(--dsage); }
+.ni2 { background: linear-gradient(135deg,#e6d4c9,#c9a897); color: #7a4a36; }
+.ni3 { background: linear-gradient(135deg,#d4dce6,#97a9c9); color: #3a4e6a; }
+
+/* Category label badge overlaid on card image */
+.news-cat {
+  position: absolute;
+  bottom: 14px; left: 14px;
+  font-size: .66rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  background: rgba(253,252,250,.9);
+  color: var(--dsage);
+  padding: 5px 12px;
+  border-radius: 2px;
+}
+
+/* Text body of each news card */
+.news-body { padding: 24px; }
+.news-body h3 {
+  font-family: var(--fd);
+  font-size: 1.2rem;
+  font-weight: 300;
+  margin-bottom: 8px;
+}
+.news-body p {
+  font-size: .84rem;
+  color: var(--mid);
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+.news-meta {
+  font-size: .72rem;
+  letter-spacing: .08em;
+  color: var(--clay);
+  text-transform: uppercase;
+}
+
+/* ══════════════════════════════
+   CTA BANNER (bottom of page)
+   ══════════════════════════════ */
+.cta-wrap { text-align: center; background: var(--warm); padding: 90px 80px; }
+.cta-wrap .stitle { margin-bottom: 22px; }
+.cta-wrap p {
+  font-size: 1rem;
+  color: var(--mid);
+  margin-bottom: 44px;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.8;
+}
+
+/* ══════════════════════════════
+   FOOTER
+   ══════════════════════════════ */
+footer { background: var(--char); padding: 80px 80px 40px; color: rgba(255,255,255,.6); }
+.ft {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 56px;
+  margin-bottom: 56px;
+}
+.fbrand .logo { display: block; margin-bottom: 14px; color: #fff; }
+.fbrand p { font-size: .87rem; line-height: 1.8; }
+.fc h4 {
+  font-size: .7rem; letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(255,255,255,.9); margin-bottom: 18px;
+}
+.fc ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.fc ul button, .fc ul a {
+  background: none; border: none;
+  font-family: var(--fb);
+  font-size: .87rem;
+  color: rgba(255,255,255,.5);
+  cursor: pointer;
+  text-align: left;
+  transition: color .25s;
+  padding: 0;
+}
+.fc ul button:hover, .fc ul a:hover { color: rgba(255,255,255,.9); }
+.fc ul li span { font-size: .87rem; color: rgba(255,255,255,.5); }
+.fb {
+  border-top: 1px solid rgba(255,255,255,.1);
+  padding-top: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: .79rem;
+}
+
+/* ══════════════════════════════
+   RESPONSIVE — TABLET (max 900px)
+   ══════════════════════════════ */
+@media (max-width: 900px) {
+  /* Swap desktop nav for hamburger */
+  nav { padding: 16px 22px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+
+  /* Stack hero text */
+  .evhero { padding: 100px 24px 60px; }
+
+  /* Calendar scrolls horizontally on small screens */
+  .cal-wrap { padding: 48px 16px; overflow-x: auto; }
+  .cal-header, .cal-grid { min-width: 560px; }
+
+  /* Event cards stack vertically */
+  .events-section { padding: 60px 24px; }
+  .ev-card { grid-template-columns: 1fr; gap: 16px; padding: 26px 22px; }
+  .ev-date { text-align: left; display: flex; align-items: center; gap: 14px; }
+  .ev-date .day { font-size: 2rem; }
+
+  /* News grid collapses to single column */
+  .news-section { padding: 60px 24px; }
+  .news-grid { grid-template-columns: 1fr; }
+
+  /* Footer collapses to 2-col then 1-col */
+  .ft { grid-template-columns: 1fr 1fr; gap: 32px; }
+  footer { padding: 56px 24px 30px; }
+  .fb { flex-direction: column; gap: 8px; text-align: center; }
+
+  .cta-wrap { padding: 60px 24px; }
+}
+
+/* ══════════════════════════════
+   RESPONSIVE — MOBILE (max 600px)
+   ══════════════════════════════ */
+@media (max-width: 600px) {
+  nav { padding: 13px 16px; }
+  .evhero { padding: 88px 16px 48px; }
+  .evhero .stitle { font-size: 1.75rem; }
+  .btn { padding: 14px 20px; font-size: .77rem; width: 100%; text-align: center; display: block; }
+  .stitle { font-size: 1.75rem; }
+  .news-img { height: 140px; font-size: 2.8rem; }
+  .ft { grid-template-columns: 1fr; gap: 26px; }
+  footer { padding: 44px 16px 22px; }
+  .fb { font-size: .73rem; }
+  .mob-nav { padding: 22px 16px; gap: 18px; }
+  .cta-wrap { padding: 48px 16px; }
+}
+  
+/* ── NAV/FOOTER ANCHOR TAG RESETS ── */
+.nav-links a, .mob-nav a, .fc ul a {
+  text-decoration: none;
+  display: inline-block;
+}
+.nav-links a { padding: 4px 0; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════
+     NAVIGATION BAR
+     Fixed header with logo, page links, and mobile hamburger.
+     The "Events" button has class="active" to show the underline
+     indicator on this page.
+     ══════════════════════════════ -->
+<nav>
+  <!-- Logo: clicking returns to homepage -->
+  <a class="logo" href="index.html">Sere<span>nova</span> The Wellbeing Hub</a>
+
+  <!-- Desktop navigation links -->
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="events.html" class="active">Events</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="contact.html" class="nav-cta">Book Now</a></li>
+  </ul>
+
+  <!-- Hamburger button — visible on mobile only, toggles .mob-nav -->
+  <button class="hamburger" id="hbg" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile navigation dropdown (hidden by default, shown when hamburger is clicked) -->
+<div class="mob-nav" id="mobnav">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="events.html">Events</a>
+  <a href="news.html">News</a>
+  <a href="contact.html">Contact / Book</a>
+</div>
+
+
+<!-- ══════════════════════════════
+     PAGE HERO
+     Dark header banner — consistent with Services page style.
+     ══════════════════════════════ -->
+<div class="evhero">
+  <!-- Decorative concentric rings (CSS-only, purely visual) -->
+  <div class="rings">
+    <div class="ring r1"></div>
+    <div class="ring r2"></div>
+    <div class="ring r3"></div>
+  </div>
+  <!-- Hero text content -->
+  <div>
+    <div class="lbl">Community calendar</div>
+    <h1 class="stitle">Events &amp; Workshops</h1>
+    <p class="evhero-sub">Discover upcoming sessions, community workshops, and wellbeing events. Book your place and start your journey today.</p>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════
+     MONTHLY CALENDAR VIEW
+     CSS grid calendar showing April 2026 with event markers.
+     Demonstrates a calendar date-picker UI component (required by brief).
+     ══════════════════════════════ -->
+<div class="cal-wrap">
+  <div class="lbl">April 2026</div>
+  <h2 class="stitle" style="margin-bottom:36px">Monthly overview</h2>
+
+  <!-- Day-name header row -->
+  <div class="cal-header">
+    <span>Mon</span><span>Tue</span><span>Wed</span>
+    <span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+  </div>
+
+  <!-- Calendar grid — 35 cells covering 5 weeks -->
+  <div class="cal-grid">
+
+    <!-- Week 1: 31 Mar (other month) → 5 Apr -->
+    <div class="cal-day other-month"><span class="day-num">31</span></div>
+    <div class="cal-day"><span class="day-num">1</span></div>
+    <div class="cal-day"><span class="day-num">2</span>
+      <span class="cal-event">Morning Yoga</span>
+    </div>
+    <div class="cal-day"><span class="day-num">3</span></div>
+    <div class="cal-day"><span class="day-num">4</span>
+      <span class="cal-event clay">Nutrition Talk</span>
+    </div>
+    <div class="cal-day"><span class="day-num">5</span>
+      <span class="cal-event">Mindfulness</span>
+    </div>
+    <div class="cal-day"><span class="day-num">6</span></div>
+
+    <!-- Week 2 -->
+    <div class="cal-day"><span class="day-num">7</span></div>
+    <div class="cal-day"><span class="day-num">8</span>
+      <span class="cal-event">Yin Yoga</span>
+    </div>
+    <div class="cal-day"><span class="day-num">9</span></div>
+    <div class="cal-day"><span class="day-num">10</span>
+      <span class="cal-event clay">Stress Workshop</span>
+    </div>
+    <div class="cal-day"><span class="day-num">11</span></div>
+    <!-- Today highlighted -->
+    <div class="cal-day"><span class="day-num">12</span></div>
+    <div class="cal-day"><span class="day-num">13</span>
+      <span class="cal-event">Open Day</span>
+    </div>
+    
+
+    <!-- Week 3 -->
+    <div class="cal-day today"><span class="day-num">14</span></div>
+    <div class="cal-day"><span class="day-num">15</span>
+      <span class="cal-event">Morning Yoga</span>
+    </div>
+    <div class="cal-day"><span class="day-num">16</span></div>
+    <div class="cal-day"><span class="day-num">17</span>
+      <span class="cal-event clay">CBT Intro</span>
+    </div>
+    <div class="cal-day"><span class="day-num">18</span></div>
+    <div class="cal-day"><span class="day-num">19</span>
+      <span class="cal-event">Breathwork</span>
+    </div>
+    <div class="cal-day"><span class="day-num">20</span></div>
+
+    <!-- Week 4 -->
+    <div class="cal-day"><span class="day-num">21</span></div>
+    <div class="cal-day"><span class="day-num">22</span>
+      <span class="cal-event">Yin Yoga</span>
+    </div>
+    <div class="cal-day"><span class="day-num">23</span>
+      <span class="cal-event clay">Nutrition Q&amp;A</span>
+    </div>
+    <div class="cal-day"><span class="day-num">24</span></div>
+    <div class="cal-day"><span class="day-num">25</span></div>
+    <div class="cal-day"><span class="day-num">26</span>
+      <span class="cal-event">Mindfulness</span>
+    </div>
+    <div class="cal-day"><span class="day-num">27</span></div>
+
+    <!-- Week 5 -->
+    <div class="cal-day"><span class="day-num">28</span></div>
+    <div class="cal-day"><span class="day-num">29</span>
+      <span class="cal-event">Morning Yoga</span>
+    </div>
+    <div class="cal-day"><span class="day-num">30</span></div>
+    <!-- May dates (other month) -->
+    <div class="cal-day other-month"><span class="day-num">1</span></div>
+    <div class="cal-day other-month"><span class="day-num">2</span></div>
+    <div class="cal-day other-month"><span class="day-num">3</span></div>
+    <div class="cal-day other-month"><span class="day-num">4</span></div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════
+     UPCOMING EVENTS LISTING
+     Card-based list showing each event with date, description,
+     tags, and a booking button. Satisfies "event listing" and
+     "simple booking / registration" requirements of the brief.
+     ══════════════════════════════ -->
+<section class="events-section">
+  <div class="lbl">Coming up</div>
+  <h2 class="stitle">Upcoming events &amp; workshops</h2>
+
+  <div class="ev-list">
+
+    <!-- Event 1 -->
+    <div class="ev-card">
+      <!-- Date badge column -->
+      <div class="ev-date">
+        <span class="month">Apr</span>
+        <span class="day">15</span>
+      </div>
+      <!-- Event details column -->
+      <div class="ev-info">
+        <h3>Morning Yoga &amp; Breathwork</h3>
+        <p>Start your week with a grounding 75-minute yoga session combining gentle vinyasa flow with guided breathwork. Suitable for all levels. Mats provided.</p>
+        <div class="ev-tags">
+          <span class="ev-tag">Tuesday · 7:30am</span>
+          <span class="ev-tag">In-Person</span>
+          <span class="ev-tag free">Free</span>
+        </div>
+      </div>
+      <!-- Booking CTA column -->
+      <div class="ev-action">
+        <button class="btn btn-p" onclick="window.location='contact.html'">Book Place</button>
+      </div>
+    </div>
+
+    <!-- Event 2 -->
+    <div class="ev-card">
+      <div class="ev-date">
+        <span class="month">Apr</span>
+        <span class="day">17</span>
+      </div>
+      <div class="ev-info">
+        <h3>CBT Foundations Workshop</h3>
+        <p>An introductory half-day workshop on Cognitive Behavioural Therapy principles. Led by Dr. Amos Boampong, this session is ideal for anyone managing anxiety or low mood.</p>
+        <div class="ev-tags">
+          <span class="ev-tag">Thursday · 10:00am</span>
+          <span class="ev-tag">In-Person</span>
+          <span class="ev-tag">£15</span>
+        </div>
+      </div>
+      <div class="ev-action">
+        <button class="btn btn-p" onclick="window.location='contact.html'">Book Place</button>
+      </div>
+    </div>
+
+    <!-- Event 3 -->
+    <div class="ev-card">
+      <div class="ev-date">
+        <span class="month">Apr</span>
+        <span class="day">19</span>
+      </div>
+      <div class="ev-info">
+        <h3>Community Breathwork Circle</h3>
+        <p>A guided group breathwork session to release tension and restore energy. No experience needed — just bring a blanket and an open mind.</p>
+        <div class="ev-tags">
+          <span class="ev-tag">Saturday · 9:00am</span>
+          <span class="ev-tag">In-Person</span>
+          <span class="ev-tag free">Free</span>
+        </div>
+      </div>
+      <div class="ev-action">
+        <button class="btn btn-p" onclick="window.location='contact.html'">Book Place</button>
+      </div>
+    </div>
+
+    <!-- Event 4 -->
+    <div class="ev-card">
+      <div class="ev-date">
+        <span class="month">Apr</span>
+        <span class="day">23</span>
+      </div>
+      <div class="ev-info">
+        <h3>Nutrition Q&amp;A with Shishir Bhandari</h3>
+        <p>Bring your nutrition questions to our registered nutritionist. Topics include gut health, energy management, and hormone balance through diet. Online option available.</p>
+        <div class="ev-tags">
+          <span class="ev-tag">Wednesday · 6:00pm</span>
+          <span class="ev-tag">Hybrid</span>
+          <span class="ev-tag free">Free</span>
+        </div>
+      </div>
+      <div class="ev-action">
+        <button class="btn btn-p" onclick="window.location='contact.html'">Book Place</button>
+      </div>
+    </div>
+
+    <!-- Event 5 -->
+    <div class="ev-card">
+      <div class="ev-date">
+        <span class="month">Apr</span>
+        <span class="day">26</span>
+      </div>
+      <div class="ev-info">
+        <h3>8-Week Mindfulness Course — Cohort 4</h3>
+        <p>Our flagship MBSR-based mindfulness programme begins its next cohort. Participants meet weekly for two hours and receive guided home practice materials.</p>
+        <div class="ev-tags">
+          <span class="ev-tag">Saturdays · 11:00am</span>
+          <span class="ev-tag">In-Person</span>
+          <span class="ev-tag">£79 (8 weeks)</span>
+        </div>
+      </div>
+      <div class="ev-action">
+        <button class="btn btn-p" onclick="window.location='contact.html'">Book Place</button>
+      </div>
+    </div>
+
+    <!-- Event 6 -->
+    <div class="ev-card">
+      <div class="ev-date">
+        <span class="month">May</span>
+        <span class="day">3</span>
+      </div>
+      <div class="ev-info">
+        <h3>Open Day — Visit the Centre</h3>
+        <p>Come and meet our team, tour the facilities, and try a taster session. Held on the first Saturday of each month, open to all. No booking required.</p>
+        <div class="ev-tags">
+          <span class="ev-tag">Saturday · 10:00am–2:00pm</span>
+          <span class="ev-tag">In-Person</span>
+          <span class="ev-tag free">Free</span>
+        </div>
+      </div>
+      <div class="ev-action">
+        <button class="btn btn-g" onclick="window.location='contact.html'">Find Out More</button>
+      </div>
+    </div>
+
+  </div><!-- /ev-list -->
+</section>
+
+
+<!-- ══════════════════════════════
+     CALL TO ACTION BANNER
+     Encourages users to book or get in touch.
+     ══════════════════════════════ -->
+<div class="cta-wrap">
+  <div class="lbl" style="justify-content:center">Don't miss out</div>
+  <h2 class="stitle">Ready to join us?</h2>
+  <p>Places fill fast. Book your session or register for an event today and take the next step in your wellbeing journey.</p>
+  <button class="btn btn-p" onclick="window.location='contact.html'">Book a Session</button>
+</div>
+
+
+<!-- ══════════════════════════════
+     FOOTER
+     Consistent across all pages: logo, navigation, services,
+     contact info, and copyright.
+     ══════════════════════════════ -->
+<footer>
+  <div class="ft">
+    <!-- Brand column -->
+    <div class="fbrand">
+      <a class="logo" href="index.html">Sere<span>nova</span> The Wellbeing Hub</a>
+      <p>A modern wellbeing centre dedicated to your whole-person health.</p>
+    </div>
+    <!-- Quick nav links -->
+    <div class="fc">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <!-- Services quick links -->
+    <div class="fc">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html">Mindfulness</a></li>
+        <li><a href="services.html">Nutrition</a></li>
+        <li><a href="services.html">Counselling</a></li>
+        <li><a href="services.html">Yoga &amp; Movement</a></li>
+      </ul>
+    </div>
+    <!-- Contact details -->
+    <div class="fc">
+      <h4>Contact</h4>
+      <ul>
+        <li><span>Rainham Rd N, Dagenham, RM10 7BN</span></li>
+        <li><span><a href="mailto:loveme@serenova.ac.uk">loveme@serenova.ac.uk</a></span></li>
+        <li><span>07349881382</span></li>
+      </ul>
+    </div>
+  </div>
+  <!-- Copyright bar -->
+  <div class="fb">
+    <span>&copy; 2026 Serenova The Wellbeing Hub.</span>
+    <span>Gyanu &middot; Magar</span>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════
+     JAVASCRIPT
+     toggleMenu() — opens/closes mobile nav dropdown by toggling
+     the .open class on both the nav panel and hamburger icon.
+     ══════════════════════════════ -->
+<script>
+  /**
+   * toggleMenu()
+   * Called when the hamburger button is clicked on mobile.
+   * Toggles the 'open' class on the mobile nav and hamburger icon,
+   * which CSS uses to show/hide the dropdown and animate the icon.
+   */
+  function toggleMenu() {
+    var mn  = document.getElementById('mobnav'); /* mobile nav panel */
+    var hbg = document.getElementById('hbg');    /* hamburger button */
+    mn.classList.toggle('open');
+    hbg.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>

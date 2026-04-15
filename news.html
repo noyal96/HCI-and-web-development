@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>News — Serenova The Wellbeing Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+/* ============================================================
+   SERENOVA — THE WELLBEING HUB
+   news.html | News & insights page styles
+   ============================================================ */
+
+/* ── RESET & VARIABLES ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --cream:  #F7F4EF;
+  --warm:   #FDFCFA;
+  --sage:   #8A9E8B;
+  --dsage:  #4A6B4C;
+  --clay:   #C4856A;
+  --char:   #2A2A2A;
+  --mid:    #6B6B6B;
+  --border: #E5E0D8;
+  --fd: 'Cormorant Garamond', serif;
+  --fb: 'DM Sans', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--fb);
+  background: var(--warm);
+  color: var(--char);
+  overflow-x: hidden;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+body { animation: fadeIn .4s ease; }
+
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 60px;
+  background: rgba(253,252,250,.93);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-family: var(--fd);
+  font-size: 1.55rem;
+  font-weight: 300;
+  letter-spacing: .04em;
+  color: var(--char);
+  cursor: pointer;
+  text-decoration: none;
+}
+.logo span { color: var(--dsage); font-style: italic; }
+
+.nav-links { display: flex; gap: 36px; list-style: none; }
+
+.nav-links button, .nav-links a {
+  background: none;
+  border: none;
+  font-family: var(--fb);
+  font-size: .8rem;
+  font-weight: 400;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--mid);
+  cursor: pointer;
+  position: relative;
+  padding: 4px 0;
+  transition: color .25s;
+}
+.nav-links button::after, .nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0; right: 0;
+  height: 1px;
+  background: var(--dsage);
+  transform: scaleX(0);
+  transition: transform .3s;
+}
+.nav-links button:hover, .nav-links a:hover { color: var(--char); }
+.nav-links button:hover::after, .nav-links a:hover::after,
+.nav-links button.active::after, .nav-links a.active::after { transform: scaleX(1); }
+.nav-links button.active, .nav-links a.active { color: var(--char); }
+
+.nav-cta {
+  background: var(--dsage) !important;
+  color: #fff !important;
+  padding: 10px 22px !important;
+  border-radius: 2px;
+}
+.nav-cta::after { display: none !important; }
+.nav-cta:hover  { background: var(--char) !important; }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 24px; height: 1.5px;
+  background: var(--char);
+  transition: all .3s;
+}
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(4.5px, 4.5px); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(4.5px, -4.5px); }
+
+.mob-nav {
+  display: none;
+  position: fixed;
+  top: 65px; left: 0; right: 0;
+  background: var(--warm);
+  z-index: 199;
+  flex-direction: column;
+  padding: 28px 24px;
+  border-bottom: 1px solid var(--border);
+  gap: 22px;
+}
+.mob-nav.open { display: flex; }
+.mob-nav button, .mob-nav a {
+  background: none;
+  border: none;
+  font-family: var(--fb);
+  font-size: .95rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--char);
+  cursor: pointer;
+  text-align: left;
+}
+
+.btn {
+  display: inline-block;
+  font-family: var(--fb);
+  font-size: .82rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all .3s;
+  border-radius: 2px;
+  padding: 15px 34px;
+}
+.btn-p { background: var(--dsage); color: #fff; border: none; }
+.btn-p:hover { background: var(--char); transform: translateY(-2px); }
+.btn-g { background: transparent; color: var(--char); border: 1px solid var(--border); }
+.btn-g:hover { border-color: var(--char); transform: translateY(-2px); }
+
+.lbl {
+  font-size: .72rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lbl::before {
+  content: '';
+  display: block;
+  width: 28px; height: 1px;
+  background: var(--clay);
+}
+.stitle {
+  font-family: var(--fd);
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--char);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  padding-top: 80px;
+}
+.hero-l {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 60px 80px 80px;
+}
+.eyebrow {
+  font-size: .74rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin-bottom: 26px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.eyebrow::before {
+  content: '';
+  width: 38px; height: 1px;
+  background: var(--clay);
+  display: block;
+}
+.htitle {
+  font-family: var(--fd);
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: 26px;
+}
+.htitle em { font-style: italic; color: var(--dsage); }
+.hsub {
+  font-size: 1rem;
+  color: var(--mid);
+  max-width: 460px;
+  line-height: 1.8;
+  margin-bottom: 44px;
+}
+.hbtns { display: flex; gap: 18px; flex-wrap: wrap; }
+
+.hero-r {
+  position: relative;
+  overflow: hidden;
+  background-color: #fff;
+  background-image: linear-gradient(rgba(247,244,239,.18), rgba(247,244,239,.18)), url("news.png");
+  background-position: center right;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.hero-r::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(225deg, rgba(42,42,42,.08) 0%, rgba(247,244,239,.42) 100%);
+}
+.c1, .c2 {
+  position: absolute;
+  border-radius: 50%;
+  opacity: .25;
+}
+.c1 { width: 500px; height: 500px; background: radial-gradient(circle, var(--sage), transparent 70%); top: -100px; right: -100px; }
+.c2 { width: 300px; height: 300px; background: radial-gradient(circle, var(--clay), transparent 70%); bottom: 40px; left: -50px; }
+.hero-badge {
+  position: absolute;
+  top: 50px; left: 60px;
+  background: var(--dsage);
+  color: #fff;
+  padding: 13px 20px;
+  font-size: .74rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  z-index: 1;
+}
+.stat-box {
+  position: absolute;
+  bottom: 60px; left: 60px;
+  background: rgba(253,252,250,.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  padding: 26px 30px;
+  border-radius: 3px;
+  z-index: 1;
+}
+.stat-n {
+  font-family: var(--fd);
+  font-size: 3rem;
+  font-weight: 300;
+  color: var(--dsage);
+  line-height: 1;
+}
+.stat-l { font-size: .82rem; color: var(--mid); margin-top: 6px; }
+
+.strip {
+  display: flex;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--cream);
+}
+.strip-item {
+  flex: 1;
+  padding: 26px 36px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.strip-icon { width: 34px; height: 34px; flex-shrink: 0; color: var(--sage); }
+.strip-text { font-size: .84rem; color: var(--mid); line-height: 1.6; }
+.strip-text strong { display: block; color: var(--char); font-weight: 500; margin-bottom: 2px; }
+
+.news-section { padding: 90px 80px; }
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+  margin-top: 44px;
+}
+.news-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 16px 46px rgba(42,42,42,.06);
+}
+.news-img {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 8px 8px 0 0;
+}
+.news-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.news-card .news-tag {
+  display: inline-block;
+  margin: 18px 18px 0;
+  padding: 8px 12px;
+  background: var(--cream);
+  color: var(--dsage);
+  font-size: .72rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+.news-card h3 {
+  font-family: var(--fd);
+  font-size: 1.35rem;
+  line-height: 1.3;
+  margin: 18px;
+}
+.news-card p {
+  font-size: .95rem;
+  color: var(--mid);
+  line-height: 1.8;
+  margin: 0 18px 22px;
+}
+.news-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 18px 18px;
+  font-size: .8rem;
+  color: var(--mid);
+}
+.news-meta span { color: var(--clay); }
+
+.cta-wrap {
+  padding: 90px 80px;
+  text-align: center;
+  background: var(--cream);
+}
+.cta-wrap p {
+  max-width: 600px;
+  margin: 0 auto 32px;
+  color: var(--mid);
+  line-height: 1.8;
+}
+
+footer { background: var(--char); padding: 80px 80px 40px; color: rgba(255,255,255,.6); }
+.ft {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 56px;
+  margin-bottom: 56px;
+}
+.fbrand .logo { display: block; margin-bottom: 14px; color: #fff; }
+.fbrand p { font-size: .87rem; line-height: 1.8; }
+.fc h4 { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.9); margin-bottom: 18px; }
+.fc ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.fc ul button, .fc ul a { background: none; border: none; font-family: var(--fb); font-size: .87rem; color: rgba(255,255,255,.5); cursor: pointer; text-align: left; transition: color .25s; padding: 0; }
+.fc ul button:hover, .fc ul a:hover { color: rgba(255,255,255,.9); }
+.fc ul li span { font-size: .87rem; color: rgba(255,255,255,.5); }
+.fb { border-top: 1px solid rgba(255,255,255,.1); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; font-size: .79rem; }
+
+@media (max-width: 900px) {
+  nav { padding: 16px 22px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-l { padding: 100px 24px 60px; }
+  .hero-r { display: none; }
+  .news-section { padding: 60px 24px; }
+  .news-grid { grid-template-columns: 1fr; }
+  .cta-wrap { padding: 60px 24px; }
+  .ft { grid-template-columns: 1fr 1fr; gap: 32px; }
+  footer { padding: 56px 24px 30px; }
+  .fb { flex-direction: column; gap: 8px; text-align: center; }
+  .mob-nav { padding: 22px 16px; gap: 18px; }
+}
+
+@media (max-width: 600px) {
+  nav { padding: 13px 16px; }
+  .htitle { font-size: 2.6rem; }
+  .hsub { font-size: .95rem; }
+  .btn { padding: 14px 20px; font-size: .77rem; width: 100%; text-align: center; display: block; }
+  .news-img { height: 180px; }
+  .fb { font-size: .73rem; }
+}
+  
+/* ── NAV/FOOTER ANCHOR TAG RESETS ── */
+.nav-links a, .mob-nav a, .fc ul a {
+  text-decoration: none;
+  display: inline-block;
+}
+.nav-links a { padding: 4px 0; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">Sere<span>nova</span> The Wellbeing Hub</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="news.html" class="active">News</a></li>
+    <li><a href="contact.html" class="nav-cta">Book Now</a></li>
+  </ul>
+  <button class="hamburger" id="hbg" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mob-nav" id="mobnav">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="events.html">Events</a>
+  <a href="news.html">News</a>
+  <a href="contact.html">Contact / Book</a>
+</div>
+
+<div class="hero">
+  <div class="hero-l">
+    <div class="eyebrow">News & Updates</div>
+    <h1 class="htitle">Stories from the heart of Serenova</h1>
+    <p class="hsub">Discover thoughtful wellness insights, practitioner perspectives, and community news to support your ongoing wellbeing journey.</p>
+    <div class="hbtns">
+      <button class="btn btn-p" onclick="window.location='contact.html'">Book a Session</button>
+      <button class="btn btn-g" onclick="window.location='events.html'">View Events</button>
+    </div>
+  </div>
+  <div class="hero-r">
+    <div class="c1"></div>
+    <div class="c2"></div>
+    <div class="hero-badge">Fresh updates every week</div>
+    <div class="stat-box">
+      <div class="stat-n">6</div>
+      <div class="stat-l">Recent stories to inspire your next step</div>
+    </div>
+  </div>
+</div>
+
+<div class="strip">
+  <div class="strip-item">
+    <svg class="strip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <div class="strip-text"><strong>Wellness insights</strong>Fresh thinking on mindful living and self-care.</div>
+  </div>
+  <div class="strip-item">
+    <svg class="strip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+    <div class="strip-text"><strong>Community news</strong>Local events, workshops, and wellbeing initiatives.</div>
+  </div>
+  <div class="strip-item">
+    <svg class="strip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    <div class="strip-text"><strong>Expert voices</strong>Practitioner tips and evidence-based guidance.</div>
+  </div>
+</div>
+
+<section class="news-section">
+  <div class="lbl">Featured stories</div>
+  <h2 class="stitle">Latest news from Serenova</h2>
+  <div class="news-grid">
+    <article class="news-card">
+      <div class="news-img"><img src="nutrition.png" alt="Healthy nutrition ingredients"></div>
+      <span class="news-tag">Insight</span>
+      <h3>How mindful eating supports better energy</h3>
+      <p>Learn simple daily habits that help nourish your body and calm your mind without strict diets or overwhelm.</p>
+      <div class="news-meta"><span>Apr 10, 2026</span><button class="btn btn-g" onclick="window.location='contact.html'">Read more</button></div>
+    </article>
+    <article class="news-card">
+      <div class="news-img"><img src="event%20pic.png" alt="Events preview"></div>
+      <span class="news-tag">Community</span>
+      <h3>New spring workshops for stress resilience</h3>
+      <p>Explore our upcoming series combining breathwork, movement, and practical strategies for a balanced life.</p>
+      <div class="news-meta"><span>Apr 4, 2026</span><button class="btn btn-g" onclick="window.location='events.html'">Read more</button></div>
+    </article>
+    <article class="news-card">
+      <div class="news-img"><img src="therapy%20note.png" alt="Therapy session notes"></div>
+      <span class="news-tag">Practice</span>
+      <h3>Why intentional rest matters more than productivity</h3>
+      <p>Discover how rethinking rest can deepen your wellbeing and create more sustainable energy over time.</p>
+      <div class="news-meta"><span>Mar 28, 2026</span><button class="btn btn-g" onclick="window.location='contact.html'">Read more</button></div>
+    </article>
+  </div>
+</section>
+
+<div class="cta-wrap">
+  <div class="lbl" style="justify-content:center">Stay connected</div>
+  <h2 class="stitle">Keep up with the latest from Serenova</h2>
+  <p>Sign up for updates, invitations, and wellness resources so you never miss a new story or workshop.</p>
+  <button class="btn btn-p" onclick="window.location='contact.html'">Subscribe</button>
+</div>
+
+<footer>
+  <div class="ft">
+    <div class="fbrand"><a class="logo" href="index.html">Sere<span>nova</span> The Wellbeing Hub</a><p>Thoughtful wellbeing news, updates, and stories from our London hub.</p></div>
+    <div class="fc"><h4>Navigate</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="services.html">Services</a></li><li><a href="events.html">Events</a></li><li><a href="news.html">News</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="fc"><h4>Services</h4><ul><li><a href="services.html">Mindfulness</a></li><li><a href="services.html">Nutrition</a></li><li><a href="services.html">Counselling</a></li><li><a href="services.html">Yoga &amp; Movement</a></li></ul></div>
+    <div class="fc"><h4>Contact</h4><ul><li><span>Rainham Rd N, Dagenham, RM10 7BN</span></li><li><span><a href="mailto:loveme@serenova.ac.uk">loveme@serenova.ac.uk</a></span></li><li><span>07349881382</span></li></ul></div>
+  </div>
+  <div class="fb"><span>&copy; 2026 Serenova The Wellbeing Hub.</span><span>Gyanu &middot; Magar</span></div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    var mn = document.getElementById('mobnav');
+    var hbg = document.getElementById('hbg');
+    mn.classList.toggle('open');
+    hbg.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
